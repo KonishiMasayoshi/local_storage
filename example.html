@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>class - LocalStorage</title>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0,minimum-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+</head>
+<body>
+	<!-- class -->
+	<script src="./LocalStorage.js"></script>
+	
+	<script>
+document.addEventListener('DOMContentLoaded', () => {
+	const classLocalStorage = new LocalStorage({
+		separatorArrayKey: '|' 
+	});
+	
+	classLocalStorage.clear();
+	
+	classLocalStorage.setItem(
+		'key0|key3|key4', 
+		{
+			f: {
+				g: 'j' 
+			}, 
+			g: 1 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key0|key3', 
+		{
+			'key5': {
+				f: {
+					g: 'j' 
+				}, 
+				g: 1 
+			} 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key0|key3|key5', 
+		{
+			f2: {
+				g: 'j' 
+			}, 
+			g2: 1 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key0|key4|key5', 
+		{
+			f2: {
+				g: 'j' 
+			}, 
+			g2: 1 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key0|key5', 
+		{
+			f2: {
+				g: 'j' 
+			}, 
+			g2: 1 
+		} 
+	);
+	
+	classLocalStorage.removeItem('key0|key3');
+	
+	console.log(
+		classLocalStorage.getItem('key0')
+	);
+	
+	/*
+	classLocalStorage.setItem(
+		'key0|key3|key4', 
+		{
+			f: {
+				g: 'j' 
+			}, 
+			g: 1 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key0|key5|key4', 
+		{
+			f: {
+				g: 'j' 
+			}, 
+			g: 1 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key0|key1', 
+		{
+			f: {
+				g: 'j' 
+			}, 
+			g: 1 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key0|key2', 
+		{
+			f: {
+				g: 'j' 
+			}, 
+			g: 1 
+		} 
+	);
+	classLocalStorage.setItem(
+		'key2', 
+		'value2' 
+	);
+	classLocalStorage.removeItem('key0|key5|key4|f|g');
+	*/
+});
+	</script>
+</body>
+</html>
